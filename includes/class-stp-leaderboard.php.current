@@ -1,0 +1,201 @@
+﻿<?php
+/**
+ * STP_Leaderboard â€” طھط§ط¨ظ„ظˆغŒ ظ‚ظ‡ط±ظ…ط§ظ†ط§ظ†: ط§ظ…طھغŒط§ط²ظگ ع†ظ†ط¯ط´ط§ط®طµغŒظگ ظˆط²ظ†غŒ ط¨ط±ط§غŒ ع©ط§ط±ط¨ط±ط§ظ†طŒ ظˆ ط¯ط±ط¬ظ‡â€ŒغŒ
+ * ظˆط§ظ„ط¯غŒظ†ظگ ظ¾غŒع¯غŒط±. ظ‡ط¯ظپ: ط±ظ‚ط§ط¨طھظگ ط³ط§ظ„ظ… â€” ظ‡ط± ع©ط³ ظ†ط³ط¨طھ ط¨ظ‡ ط±طھط¨ظ‡â€ŒغŒ ط®ظˆط¯ط´طŒ ظ†ظ‡ ظپظ‚ط· غµ ظ†ظپط±ظگ ط§ظˆظ„ظگ ظ…ط·ظ„ظ‚.
+ */
+defined( 'ABSPATH' ) || exit;
+
+class STP_Leaderboard {
+
+	/** ظˆط²ظ†â€Œظ‡ط§غŒ ط§ظ…طھغŒط§ط²ظگ ع©ط§ط±ط¨ط± (ظ‚ط§ط¨ظ„ظگ طھظ†ط¸غŒظ… ط§ط² ط§غŒظ†ط¬ط§) */
+	const W_MENTOR   = [ 'excellent'=>3, 'good'=>2, 'medium'=>1 ]; // ظ†ظ…ط±ظ‡â€ŒغŒ ظ…ط±ط¨غŒ ط¨ظ‡ ظ‡ط± ط¯ط±ط³
+	const W_SPECIAL  = 2;  // ظ†ط´ط§ظ†ظگ ظˆغŒعکظ‡/ع©ط´ظپظگ ظˆغŒعکظ‡ (ط¨ظ‡ غŒع© ط¯ط±ط³)
+	const W_BEST_Q   = 2;  // ط¨ظ‡طھط±غŒظ†â€Œط³ط¤ط§ظ„/طھط£ظ…ظ„
+	const W_IDEA_VOTE= 1;  // ظ‡ط± ط±ط£غŒغŒ ع©ظ‡ ط§غŒط¯ظ‡â€ŒغŒ ع©ط§ط±ط¨ط± ط¯ط± ط¨ط§ظ†ع©ظگ ط§غŒط¯ظ‡ ع¯ط±ظپطھظ‡
+	const W_CHALLENGE= 2;  // ظ‡ط± ط§ط±ط³ط§ظ„ظگ ع†ط§ظ„ط´ظگ ظ¾ط°غŒط±ظپطھظ‡â€Œط´ط¯ظ‡
+\t/** بررسی آیا کاربر تولیدکننده محتواست (نقش producer) یا دانشآموز */
+\tpublic static function is_producer( int $user_id ): bool {
+\t\t$user = get_userdata( $user_id );
+\t\tif ( ! $user ) return false;
+\t\t// نقشهای تولیدکننده: administrator, editor, author, contributor, producer (اگر تعریف شده)
+\t\t$producer_roles = [ 'administrator', 'editor', 'author', 'contributor', 'producer' ];
+\t\tforeach ( $producer_roles as $role ) {
+\t\t\tif ( in_array( $role, $user->roles, true ) ) return true;
+\t\t}
+\t\treturn false;
+\t}
+\n\t\treturn false;\n\t}
+
+
+	/** ط§ظ…طھغŒط§ط²ظگ ع©ظ„غŒظگ غŒع© ع©ط§ط±ط¨ط± (ظ…ط¬ظ…ظˆط¹ظگ ظ‡ظ…ظ‡â€ŒغŒ ظ…ظ†ط§ط¨ط¹) */
+	public static function student_score( int $student_id ): int {
+		global $wpdb; $p = $wpdb->prefix;
+
+		$mentor = (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT COALESCE(SUM(CASE mentor_grade
+				WHEN 'excellent' THEN %d WHEN 'good' THEN %d WHEN 'medium' THEN %d ELSE 0 END),0)
+			 FROM {$p}stp_lesson_progress WHERE student_id=%d",
+			self::W_MENTOR['excellent'], self::W_MENTOR['good'], self::W_MENTOR['medium'], $student_id ) );
+
+		$special = (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT COUNT(*) FROM {$p}stp_lesson_progress WHERE student_id=%d AND special_badge=1", $student_id ) ) * self::W_SPECIAL;
+
+		$bestq = (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT COUNT(*) FROM {$p}stp_reflections WHERE student_id=%d AND best_q=1", $student_id ) ) * self::W_BEST_Q;
+
+		$ideavotes = (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT COALESCE(SUM(votes),0) FROM {$p}stp_idea_bank WHERE student_id=%d", $student_id ) ) * self::W_IDEA_VOTE;
+
+		$challenge = (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT COUNT(*) FROM {$p}stp_challenge_submissions WHERE student_id=%d AND status='approved'", $student_id ) ) * self::W_CHALLENGE;
+
+		return $mentor + $special + $bestq + $ideavotes + $challenge;
+	}
+
+	/** ط±طھط¨ظ‡â€Œط¨ظ†ط¯غŒظگ ظ‡ظ…ظ‡â€ŒغŒ ط§ط¹ط¶ط§غŒ غŒع© ع©ظ„ط§ط³ (room) ط¨ط± ط§ط³ط§ط³ظگ ط§ظ…طھغŒط§ط²طŒ ظ†ط²ظˆظ„غŒ */
+	public static function class_ranking( int $room_id ): array {
+		global $wpdb;
+		$students = $wpdb->get_results( $wpdb->prepare(
+			"SELECT DISTINCT rm.student_id, u.display_name FROM {$wpdb->prefix}stp_room_members rm
+			 JOIN {$wpdb->users} u ON u.ID=rm.student_id WHERE rm.room_id=%d", $room_id ) ) ?: [];
+		$rows = []; $seen = [];
+		foreach ( $students as $s ) {
+			$student_id = (int) $s->student_id;
+			if ( ! $student_id || isset( $seen[ $student_id ] ) ) continue;
+			$seen[ $student_id ] = true;
+			$rows[] = [ 'student_id'=>$student_id, 'name'=>(string)$s->display_name, 'score'=>self::student_score($student_id) ];
+		}
+		usort( $rows, static function( $a, $b ) {
+			$by_score = $b['score'] <=> $a['score'];
+			if ( $by_score ) return $by_score;
+			$by_name = strnatcasecmp( $a['name'], $b['name'] );
+			return $by_name ?: ( $a['student_id'] <=> $b['student_id'] );
+		} );
+		$rank = 0; $last_score = null;
+		foreach ( $rows as $i => &$r ) {
+			if ( null === $last_score || $r['score'] !== $last_score ) $rank = $i + 1;
+			$r['rank'] = $rank;
+			$last_score = $r['score'];
+		}
+		return $rows;
+	}
+
+	/** ظ¾ظ†ط¬ط±ظ‡â€ŒغŒ ظ†ط³ط¨غŒ: ط±طھط¨ظ‡â€ŒغŒ ط®ظˆط¯ظگ ع©ط§ط±ط¨ط± + ع†ظ†ط¯ ظ†ظپط±ظگ ط¨ط§ظ„ط§/ظ¾ط§غŒغŒظ† (ط­ط¯ط§ظ‚ظ„ غŒع© ط¨ظ„ظˆع©ظگ غµطھط§غŒغŒ) */
+	public static function windowed_view( int $room_id, int $student_id, int $span = 2 ): array {
+		$all = self::class_ranking( $room_id );
+		$idx = null;
+		foreach ( $all as $i => $r ) if ( $r['student_id'] === $student_id ) { $idx = $i; break; }
+		if ( $idx === null ) return [ 'rows'=>[], 'total'=>count($all), 'self_rank'=>null, 'top3'=>array_slice($all,0,3) ];
+		$start = max( 0, $idx - $span );
+		$end   = min( count($all)-1, $idx + $span );
+		// ط§ع¯ط± ظ†ط²ط¯غŒع©ظگ ط§ط¨طھط¯ط§/ط§ظ†طھظ‡ط§ ط¨ظˆط¯غŒظ…طŒ ظ¾ظ†ط¬ط±ظ‡ ط±ط§ ط¨ط±ط§غŒ ظ¾ط±ط´ط¯ظ† ط¨ظ‡ غµ ط¹ط¶ظˆ ع¯ط³طھط±ط´ ط¨ط¯ظ‡
+		while ( ($end - $start + 1) < min(5, count($all)) ) {
+			if ( $start > 0 ) $start--; elseif ( $end < count($all)-1 ) $end++; else break;
+		}
+		return [
+			'rows'      => array_slice( $all, $start, $end - $start + 1 ),
+			'total'     => count($all),
+			'self_rank' => (int) $all[ $idx ]['rank'],
+			'top3'      => array_slice( $all, 0, 3 ),
+		];
+	}
+
+	/* â”€â”€ طھط§ط¨ظ„ظˆغŒ ظˆط§ظ„ط¯غŒظ†ظگ ظ¾غŒع¯غŒط±: ط§ظ…طھغŒط§ط² ط¨ط± ط§ط³ط§ط³ظگ ظ¾غŒع¯غŒط±غŒظگ ط±ط´ط¯ظگ ظپط±ط²ظ†ط¯ â”€â”€â”€â”€â”€â”€â”€ */
+
+	public static function parent_score( int $parent_id ): int {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT COUNT(*) FROM {$wpdb->prefix}stp_report_events
+			 WHERE event_type='parent_growth_observed' AND student_id IN (
+			   SELECT student_id FROM {$wpdb->prefix}stp_relationships WHERE parent_id=%d AND status='active'
+			 ) AND created_at > DATE_SUB(NOW(), INTERVAL 90 DAY)", $parent_id ) );
+	}
+
+	/** ط¯ط±ط¬ظ‡â€ŒغŒ ظˆط§ظ„ط¯ ط¨ط± ط§ط³ط§ط³ظگ ط§ظ…طھغŒط§ط²ظگ ظ¾غŒع¯غŒط±غŒ (طھط¹ط§ط¨غŒط±ظگ ظ…ط­طھط±ظ…ط§ظ†ظ‡طŒ ظ†ظ‡ ط±ظ‚ط§ط¨طھظگ ط®ط´ظ†) */
+	public static function parent_title( int $score ): string {
+		if ( $score >= 8 ) return 'ظˆط§ظ„ط¯ظگ ظ¾غŒع¯غŒط± ًںŒں';
+		if ( $score >= 4 ) return 'ظˆط§ظ„ط¯ظگ ظ…ط·ظ„ط¹ ًںŒ؟';
+		if ( $score >= 1 ) return 'ظˆط§ظ„ط¯ظگ ظ‡ظ…ط±ط§ظ‡ ًںŒ±';
+		return '';
+	}
+
+	/** ظ†ط§ظ…ظگ ظ…ط³طھط¹ط§ط±ظگ ظ…ط­طھط±ظ…ط§ظ†ظ‡ ط¨ط±ط§غŒ طھط§ط¨ظ„ظˆغŒ ظˆط§ظ„ط¯غŒظ†: آ«ظˆط§ظ„ط¯ظگ [ظ†ط§ظ…ظگ ع©ظˆع†ع©ظگ ظپط±ط²ظ†ط¯]آ» */
+	public static function parent_alias( int $parent_id, int $student_id ): string {
+		$child = get_userdata( $student_id );
+		$first = $child ? explode( ' ', trim($child->display_name) )[0] : 'ط¯ط§ظ†ط´â€Œط¢ظ…ظˆط²';
+		return 'ظˆط§ظ„ط¯ظگ ' . $first;
+	}
+
+	/** طھط§ط¨ظ„ظˆغŒ ظˆط§ظ„ط¯غŒظ†ظگ غŒع© ع©ظ„ط§ط³طŒ ط±طھط¨ظ‡â€Œط¨ظ†ط¯غŒâ€Œط´ط¯ظ‡ */
+	public static function parent_class_ranking( int $room_id ): array {
+		global $wpdb; $p = $wpdb->prefix;
+		$parents = $wpdb->get_results( $wpdb->prepare(
+			"SELECT DISTINCT r.parent_id, r.student_id FROM {$p}stp_relationships r
+			 JOIN {$p}stp_room_members rm ON rm.student_id=r.student_id
+			 WHERE rm.room_id=%d AND r.status='active'", $room_id ) ) ?: [];
+		$rows = [];
+		foreach ( $parents as $pr ) {
+			$score = self::parent_score( (int)$pr->parent_id );
+			$rows[] = [
+				'parent_id'=>(int)$pr->parent_id, 'student_id'=>(int)$pr->student_id,
+				'alias'=>self::parent_alias((int)$pr->parent_id,(int)$pr->student_id),
+				'score'=>$score, 'title'=>self::parent_title($score),
+			];
+		}
+		usort( $rows, fn($a,$b)=> $b['score'] <=> $a['score'] );
+		foreach ( $rows as $i => &$r ) $r['rank'] = $i+1;
+		return $rows;
+	}
+
+		/** ظ„غŒط¯ط±ط¨ظˆط±ط¯ ط±ظ‚ط§ط¨طھغŒظگ ط¯ط§ظ†ط´â€Œط¢ظ…ظˆط² ط¯ط± ظ…ط­ط¯ظˆط¯ظ‡ظ” ظ‡ظ…ط§ظ† ط§طھط§ظ‚/ع©ظ„ط§ط³طŒ ط¨ط§ ط¨ط±ط¬ط³طھظ‡â€Œط³ط§ط²غŒ ط¬ط§غŒع¯ط§ظ‡ ط®ظˆط¯ ط¯ط§ظ†ط´â€Œط¢ظ…ظˆط². */
+		public static function render_student_widget( int $room_id, int $student_id, string $self_label = '' ): string {
+			if ( ! $room_id ) return '';
+\t\t\t// ط§ع¯ط± ع©ط§ط±ط¨ط± طھظˆظ„غŒط¯ع©ظ†ظ†ط¯ظ‡ ظ†غŒط³طھطŒ ط±طھط¨ظ‡â€Œط¨ظ†ط¯غŒ ظ†ظ…ط§غŒط´ ط¯ط§ط¯ظ‡ ظ†ط´ظˆط¯ ظˆ ط¨ظ‡ ط¬ط§غŒ ط¢ظ† ظ¾غŒط´ط±ظپطھ ط´ط®طµغŒ ظ†ط´ط§ظ† ط¯ط§ط¯ظ‡ ط´ظˆط¯\n\t\t\tif ( ! self::is_producer( $student_id ) ) {\n\t\t\t\t$score = self::student_score( $student_id );\n\t\t\t\tob_start();\n\t\t\t\techo '<div class=\"stp-c-card\"><h4 style=\"margin:0 0 8px;color:var(--stp-green-dd)\">ًں“ˆ ظ¾غŒط´ط±ظپطھ ط´ط®طµغŒ</h4>';\n\t\t\t\techo '<div style=\"font-size:14px;padding:10px;text-align:center;\">';\n\t\t\t\techo 'ط§ظ…طھغŒط§ط² ع©ظ„غŒ ط´ظ…ط§: <strong>' . (int) $score . '</strong>';\n\t\t\t\techo '</div></div>';\n\t\t\t\treturn ob_get_clean();\n\t\t\t}
+			$w = self::windowed_view( $room_id, $student_id, 2 );
+			if ( empty( $w['rows'] ) ) return '';
+			ob_start();
+			echo '<div class="stp-c-card"><h4 style="margin:0 0 8px;color:var(--stp-green-dd)">ًںڈ… ظ…ظˆظ‚ط¹غŒطھظگ ظ…ظ† ط¯ط± ع©ظ„ط§ط³</h4>';
+			if ( $w['top3'] ) {
+				echo '<div style="display:flex;gap:6px;margin-bottom:8px">';
+				$medals = [ 1 => 'ًں¥‡', 2 => 'ًں¥ˆ', 3 => 'ًں¥‰' ];
+				foreach ( $w['top3'] as $i => $t ) {
+					$name = ( $t['student_id'] === $student_id ) ? ( $self_label ?: 'طھظˆ' ) : $t['name'];
+					$short_name = function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 10 ) : substr( $name, 0, 10 );
+				echo '<div style="flex:1;text-align:center;background:#fff8e1;border-radius:8px;padding:6px;font-size:11.5px">'
+						. ( $medals[ (int) $t['rank'] ] ?? '' ) . '<br>' . esc_html( $short_name ) . '<br><strong>' . (int) $t['score'] . '</strong></div>';
+				}
+				echo '</div>';
+			}
+			echo '<div style="font-size:12.5px;color:var(--stp-muted);margin-bottom:6px">ط¬ط§غŒع¯ط§ظ‡ظگ طھظˆ: ط±طھط¨ظ‡â€ŒغŒ '
+				. esc_html( (string) $w['self_rank'] ) . ' ط§ط² ' . esc_html( (string) $w['total'] ) . '</div>';
+			foreach ( $w['rows'] as $r ) {
+				$is_self = ( $r['student_id'] === $student_id );
+				$name = $is_self ? ( $self_label ?: 'طھظˆ' ) : $r['name'];
+				echo '<div style="display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;margin:2px 0;'
+					. ( $is_self ? 'background:#e8f5e9;font-weight:700' : '' ) . 'font-size:12.5px">'
+					. '<span>#' . (int) $r['rank'] . ' ' . esc_html( $name ) . '</span><span>' . (int) $r['score'] . ' ط§ظ…طھغŒط§ط²</span></div>';
+			}
+			echo '</div>';
+			return ob_get_clean();
+		}
+
+	/** ظˆغŒط¬طھظگ طھط§ط¨ظ„ظˆغŒ ظˆط§ظ„ط¯غŒظ†ظگ ظ¾غŒع¯غŒط± ط¨ط±ط§غŒ غŒع© ع©ظ„ط§ط³ */
+	public static function render_parent_widget( int $room_id, int $highlight_parent_id = 0 ): string {
+		if ( ! $room_id ) return '';
+		$rows = self::parent_class_ranking( $room_id );
+		if ( ! $rows ) return '';
+		ob_start();
+		echo '<div class="stp-c-card"><h4 style="margin:0 0 8px;color:var(--stp-green-dd)">ًںŒں طھط§ط¨ظ„ظˆغŒ ظˆط§ظ„ط¯غŒظ†ظگ ظ‡ظ…ط±ط§ظ‡</h4>';
+		foreach ( $rows as $r ) {
+			if ( ! $r['title'] ) continue; // ط¨ط¯ظˆظ†ظگ ظ¾غŒع¯غŒط±غŒطŒ ط¯ط± طھط§ط¨ظ„ظˆ ظ†ظ…غŒâ€Œط¢غŒط¯ (ط±ظ‚ط§ط¨طھظگ ظپط´ط§ط±ط¢ظˆط± ظ†ظ…غŒâ€Œط®ظˆط§ظ‡غŒظ…)
+			$is_self = ($r['parent_id']===$highlight_parent_id);
+			echo '<div style="display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;margin:2px 0;'
+			   . ($is_self ? 'background:#e8f5e9;font-weight:700' : '').'font-size:12.5px">'
+			   . '<span>'.esc_html($r['alias']).'</span><span>'.esc_html($r['title']).'</span></div>';
+		}
+		echo '</div>';
+		return ob_get_clean();
+	}
+}
+
+

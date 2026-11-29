@@ -1,0 +1,237 @@
+:root {
+	--cp-green: #2f7d4a;
+	--cp-coral: #e86a4a;
+	--cp-ink: #1f2a22;
+	--cp-muted: #66736a;
+	--cp-line: #dfe7e1;
+	--cp-bg: #f7faf7;
+	--cp-card: #ffffff;
+}
+
+.stp-coach-panel {
+	font-family: inherit;
+	color: var(--cp-ink);
+	background: var(--cp-card);
+	border: 1px solid var(--cp-line);
+	border-radius: 18px;
+	padding: 22px;
+	box-shadow: 0 10px 30px rgba(31, 42, 34, .06);
+}
+
+.stp-coach-panel__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+
+.stp-coach-panel__eyebrow {
+	margin: 0 0 4px;
+	font-size: 12px;
+	color: var(--cp-muted);
+}
+
+.stp-coach-panel__header h2 {
+	margin: 0;
+	font-size: 22px;
+}
+
+.stp-coach-panel__status {
+	color: var(--cp-muted);
+	font-size: 13px;
+}
+
+.stp-coach-panel__body {
+	display: grid;
+	grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+	gap: 18px;
+}
+
+.stp-coach-panel__students h3 {
+	margin: 0 0 10px;
+	font-size: 15px;
+}
+
+.stp-coach-panel__student-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.stp-coach-panel__student-btn {
+	width: 100%;
+	text-align: right;
+	border: 1px solid var(--cp-line);
+	background: var(--cp-bg);
+	border-radius: 10px;
+	padding: 10px 12px;
+	cursor: pointer;
+	font-size: 14px;
+	color: var(--cp-ink);
+	transition: background .2s ease, border-color .2s ease;
+}
+
+.stp-coach-panel__student-btn:hover {
+	background: #eef5ef;
+	border-color: var(--cp-green);
+}
+
+.stp-coach-panel__student-btn.is-active {
+	background: var(--cp-green);
+	color: #fff;
+	border-color: var(--cp-green);
+}
+
+.stp-coach-panel__detail {
+	min-width: 0;
+}
+
+.stp-coach-panel__detail-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.stp-coach-panel__detail-header h3 {
+	margin: 0;
+	font-size: 18px;
+}
+
+.stp-coach-panel__metrics {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(150px, .6fr);
+	gap: 12px;
+}
+
+.stp-coach-panel__metric {
+	min-width: 0;
+	padding: 14px 0;
+	border-top: 1px solid var(--cp-line);
+}
+
+.stp-coach-panel__metric--days {
+	grid-row: span 2;
+}
+
+.stp-coach-panel__metric-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.stp-coach-panel__metric-heading span {
+	color: var(--cp-muted);
+	font-size: 13px;
+}
+
+.stp-coach-panel__metric-heading strong {
+	color: var(--cp-green);
+	font-size: 20px;
+}
+
+.stp-coach-panel__metric--streak {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.stp-coach-panel__metric--streak > span {
+	color: var(--cp-muted);
+	font-size: 13px;
+}
+
+.stp-coach-panel__metric--streak strong {
+	color: var(--cp-coral);
+	font-size: 52px;
+	line-height: 1;
+}
+
+.stp-coach-panel__metric--streak small {
+	color: var(--cp-muted);
+	font-size: 12px;
+}
+
+.stp-coach-panel__bar {
+	height: 12px;
+	margin-top: 10px;
+	background: #e8efe9;
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.stp-coach-panel__bar span {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #8fd3a8, var(--cp-green));
+	transition: width .6s ease;
+}
+
+.stp-coach-panel__metric--ratio .stp-coach-panel__bar span {
+	background: linear-gradient(90deg, #efb16f, var(--cp-coral));
+}
+
+.stp-coach-panel__metric p {
+	margin: 6px 0 0;
+	color: var(--cp-muted);
+	font-size: 12px;
+}
+.stp-coach-panel__charts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.stp-coach-panel__charts canvas {
+	width: 100% !important;
+	height: 180px !important;
+}
+
+@media (max-width: 720px) {
+	.stp-coach-panel__charts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+
+.stp-coach-panel__message {
+	margin: 0;
+	color: var(--cp-muted);
+}
+
+.stp-coach-panel__message small {
+	font-size: 12px;
+}
+
+.stp-coach-panel :focus-visible {
+	outline: 3px solid var(--cp-coral);
+	outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+	.stp-coach-panel__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.stp-coach-panel__metrics {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+	.stp-coach-panel__metric--days {
+		grid-row: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stp-coach-panel__bar span {
+		transition: none;
+	}
+}

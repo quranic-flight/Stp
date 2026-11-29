@@ -1,0 +1,319 @@
+/* ═══════════════════════════════════════════════════════════════
+   stp-reflection.css — استایل سرنخ‌های تفکر و کارنامه
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Wrapper ──────────────────────────────────────────────────── */
+.stp-clues-wrap,
+.stp-report-wrap {
+    direction: rtl;
+    font-family: inherit;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 8px 0;
+}
+
+/* ── مقدمه سرنخ‌ها ────────────────────────────────────────────── */
+.stp-clues-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #e8f5e9;
+    border-right: 4px solid #2e7d32;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+}
+
+.stp-clues-icon { font-size: 22px; }
+
+.stp-clues-intro p {
+    margin: 0;
+    font-size: 13px;
+    color: #1b5e20;
+    line-height: 1.65;
+}
+
+/* ── کارت سرنخ ────────────────────────────────────────────────── */
+.stp-clue-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+}
+
+.stp-clue-card.stp-clue--answered {
+    border-color: #a5d6a7;
+    background: #f9fef9;
+}
+
+/* ── نوع سرنخ ─────────────────────────────────────────────────── */
+.stp-clue-type-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    margin-bottom: 8px;
+}
+
+.stp-clue-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a1a;
+    line-height: 1.7;
+    margin: 0 0 14px;
+}
+
+/* ── فرم پاسخ ─────────────────────────────────────────────────── */
+.stp-answer-text {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.15s;
+    box-sizing: border-box;
+    direction: rtl;
+}
+
+.stp-answer-text:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+/* ── ردیف رسانه ───────────────────────────────────────────────── */
+.stp-media-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+.stp-record-btn,
+.stp-upload-label {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+    cursor: pointer;
+    color: #333;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+
+.stp-record-btn:hover,
+.stp-upload-label:hover { background: #e8e8e8; }
+
+.stp-record-btn.stp-recording {
+    background: #ffebee;
+    border-color: #e53935;
+    color: #c62828;
+    animation: stp-pulse 1s infinite;
+}
+
+@keyframes stp-pulse {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.65; }
+}
+
+.stp-media-preview {
+    font-size: 12px;
+    color: #666;
+}
+
+.stp-uploading { color: #1565c0; }
+.stp-status--error, .stp-error { color: #c62828; }
+.stp-status--ok { color: #2e7d32; font-weight: 500; }
+.stp-status--sending { color: #555; }
+
+/* ── دکمه ارسال ───────────────────────────────────────────────── */
+.stp-submit-btn {
+    margin-top: 10px;
+    padding: 8px 22px;
+    background: #1b5e20;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.stp-submit-btn:hover  { background: #2e7d32; }
+.stp-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.stp-submit-status {
+    display: block;
+    font-size: 12px;
+    margin-top: 6px;
+    min-height: 18px;
+}
+
+/* ── پاسخ قبلی ────────────────────────────────────────────────── */
+.stp-prev-answer {
+    background: #f9fef9;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.stp-prev-text {
+    font-size: 14px;
+    color: #222;
+    line-height: 1.7;
+    margin: 0 0 10px;
+}
+
+.stp-best-q-badge {
+    font-size: 12px;
+    color: #f9a825;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.stp-edit-answer-btn {
+    font-size: 12px;
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 3px 10px;
+    cursor: pointer;
+    color: #666;
+}
+
+/* ── رسانه ────────────────────────────────────────────────────── */
+.stp-media-player {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 6px;
+    display: block;
+    margin: 8px 0;
+}
+
+.stp-media-img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin: 8px 0;
+    display: block;
+}
+
+/* ── پاسخ‌های برجسته کلاس ─────────────────────────────────────── */
+.stp-flagged-section {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.stp-flagged-section h4 {
+    font-size: 14px;
+    margin: 0 0 4px;
+}
+
+.stp-flagged-note {
+    font-size: 12px;
+    color: #888;
+    margin: 0 0 12px;
+}
+
+.stp-flagged-card {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #333;
+    line-height: 1.65;
+}
+
+/* ── کارنامه ──────────────────────────────────────────────────── */
+.stp-report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stp-stat-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.stp-stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stp-stat-label {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* ── تایم‌لاین ────────────────────────────────────────────────── */
+.stp-report-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stp-timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+}
+
+.stp-tl-icon { font-size: 17px; }
+
+.stp-tl-body { flex: 1; }
+
+.stp-tl-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #222;
+}
+
+.stp-tl-lesson {
+    font-size: 12px;
+    color: #888;
+}
+
+.stp-tl-date {
+    font-size: 11px;
+    color: #bbb;
+    white-space: nowrap;
+}
+
+.stp-empty {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    padding: 24px;
+}
+
+/* ── Login notice ─────────────────────────────────────────────── */
+.stp-login-notice {
+    background: #fff3e0;
+    border-right: 4px solid #ff9800;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #e65100;
+}

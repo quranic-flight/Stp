@@ -1,0 +1,258 @@
+/* ─────────────────────────────────────────────────────────────────────────
+ * کارگاه داستان — ظاهر ساده و آرام.
+ * هدف: مربی با دیدن این صفحه بفهمد چه کار کند، نه اینکه بترسد.
+ * هیچ واژهٔ فنی در متن‌ها نیست؛ CSS فقط چیدمان است.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+#stp-story-workshop {
+  --ws-line: #dfe6e9;
+  --ws-soft: #f7faf8;
+  --ws-muted: #6b7a75;
+  --ws-green: #198754;
+  --ws-warn: #b8860b;
+}
+#stp-story-workshop * { box-sizing: border-box; }
+
+/* ── دکمهٔ «👁️ ببین» ────────────────────────────────────────────────────
+ * کنار عنوان هر بخش (و کنار هر انتخاب) می‌نشیند. کوچک و آرام است تا
+ * صفحه را شلوغ نکند، ولی همیشه در دسترس — «راه فرار» هر بخش (قاعدهٔ ۱۷).
+ * کنار عنوان شناور می‌شود تا چیدمان کارت‌ها را به‌هم نزند. */
+.stp-ws-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stp-ws-see {
+  margin-inline-start: auto;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 5px 9px;
+  border: 1px solid var(--ws-line, #dfe6e9);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ws-muted, #6b7a75);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.stp-ws-see:hover,
+.stp-ws-see:focus-visible {
+  background: var(--ws-soft, #f7faf8);
+  border-color: var(--ws-green, #198754);
+  color: var(--ws-green, #198754);
+}
+.stp-ws-see:focus-visible { outline: 2px solid var(--ws-green, #198754); outline-offset: 1px; }
+/* روی موبایل، دکمه زیر عنوان می‌رود تا فشرده نشود. */
+@media (max-width: 560px) {
+  .stp-ws-see { margin-inline-start: 0; }
+}
+/* داخل legend فیلدست نمی‌توان flex گذاشت؛ کمی فاصله کافی است. */
+.stp-ws-option > legend .stp-ws-see { margin-inline-start: 8px; }
+
+.stp-ws {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .stp-ws { grid-template-columns: 1fr; }
+}
+
+.stp-ws-col { display: flex; flex-direction: column; gap: 12px; }
+
+.stp-ws-card {
+  background: #fff;
+  border: 1px solid var(--ws-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.stp-ws-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ── فیلدها ─────────────────────────────────────────────────────────── */
+.stp-ws-field { display: block; margin-bottom: 12px; }
+.stp-ws-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #2f3b36;
+}
+.stp-ws-field input,
+.stp-ws-field textarea {
+  width: 100%;
+  border: 1px solid var(--ws-line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  /* فونت بزرگ‌تر از ویرایشگر گراف — مربی باید راحت بنویسد */
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.7;
+  resize: vertical;
+}
+.stp-ws-field input:focus,
+.stp-ws-field textarea:focus {
+  outline: 2px solid #9ecfae;
+  outline-offset: 1px;
+  border-color: #9ecfae;
+}
+.stp-ws-hint {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ws-muted);
+  margin-top: 4px;
+}
+
+/* ── انتخاب‌ها ──────────────────────────────────────────────────────── */
+.stp-ws-option {
+  border: 1px solid var(--ws-line);
+  border-radius: 10px;
+  padding: 10px 12px 2px;
+  margin: 0 0 12px;
+  background: var(--ws-soft);
+}
+.stp-ws-option legend {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ws-green);
+  padding: 0 6px;
+}
+
+/* ── بخش‌های اختیاری: پیش‌فرض بسته ───────────────────────────────────── */
+.stp-ws-optional {
+  border-top: 1px dashed var(--ws-line);
+  margin-top: 10px;
+  padding-top: 8px;
+}
+.stp-ws-optional > summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a5b55;
+  padding: 4px 0;
+}
+.stp-ws-optional[open] > summary { color: var(--ws-green); }
+.stp-ws-optional-help {
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: #7a5b00;
+  background: #fff8e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 6px 0 10px;
+}
+
+/* ── پیش‌نمایش ──────────────────────────────────────────────────────── */
+.stp-ws-frame {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--ws-line);
+  border-radius: 10px;
+  background: #edf5ed;
+}
+
+/* ── وضعیت و مشکلات ─────────────────────────────────────────────────── */
+.stp-ws-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.stp-ws-save { background: var(--ws-green); }
+.stp-ws-save:disabled { background: #9aa8a2; cursor: not-allowed; }
+.stp-ws-status { font-size: 12px; color: var(--ws-muted); }
+
+.stp-ws-issues {
+  font-size: 12.5px;
+  line-height: 1.9;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-top: 10px;
+}
+.stp-ws-issues.is-valid {
+  color: var(--ws-green);
+  background: #eef8f2;
+  border: 1px solid #cfe8da;
+}
+.stp-ws-issues.is-invalid {
+  color: #7a5b00;
+  background: #fff8e1;
+  border: 1px solid #f0df9a;
+}
+.stp-ws-issues ul { margin: 6px 0 0; padding-inline-start: 18px; }
+
+/* ── پیام «گراف پیشرفته» ────────────────────────────────────────────── */
+.stp-ws-blocked {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #4a5b55;
+  background: var(--ws-soft);
+  border: 1px solid var(--ws-line);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+/* ── کارت آیه در پیش‌نمایش (تک‌پرده‌ای) ─────────────────────────────────
+   این کلاس در سندِ iframe استفاده می‌شود؛ چون CSS کارگاه در iframe نیست،
+   استایل درون‌خطیِ خودِ runtime اعمال می‌شود. اینجا فقط برای هم‌شکلی
+   نگه داشته می‌شود اگر روزی لازم شد. */
+
+/* ── تب‌های کارگاه و حالت پیشرفته ─────────────────────────────────────── */
+.stp-lt { margin-top: 12px; }
+.stp-lt-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--stp-line, #ddd);
+}
+.stp-lt-bar [role="tab"] {
+  position: relative;
+  top: 2px;
+  border: 1px solid var(--stp-line, #ddd);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  padding: 9px 16px;
+  background: #eef4f0;
+  color: #33433c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.stp-lt-bar [role="tab"][aria-selected="true"] {
+  background: #fff;
+  box-shadow: 0 -3px 0 var(--ws-green, #198754) inset;
+  font-weight: 700;
+}
+.stp-lt-bar [role="tab"]:focus-visible {
+  outline: 2px solid var(--ws-green, #198754);
+  outline-offset: 1px;
+}
+.stp-lt-panel {
+  border: 1px solid var(--ws-line, #dfe6e9);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: #fff;
+  padding: 12px;
+}
+.stp-lt-panel[hidden] { display: none !important; }
+.stp-lt-warning {
+  margin: 8px 0 10px;
+  border: 1px solid #e2a0a0;
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: #fff0f0;
+  color: #a40000;
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 560px) {
+  .stp-lt-bar [role="tab"] { flex: 1 1 0; padding-inline: 8px; font-size: 12px; }
+  .stp-lt-panel { padding: 8px; }
+}
+
+.stp-lt-panel[data-lt-panel="advanced"] .stp-be-inspector { max-height: none; overflow: visible; }
+.stp-lt-panel[data-lt-panel="advanced"] .stp-be-canvas-wrap { max-height: none; }

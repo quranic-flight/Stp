@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:stp:game-package:1.2",
+  "title": "STP Branching Game Package 1.2",
+  "description": "ساختار بستهٔ روایی گرافی. ارجاع گره‌ها، سازگاری نوع متغیر، دسترس‌پذیری مسیر و چرخه‌ها باید با اعتبارسنج برنامه نیز بررسی شوند.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "title_fa",
+    "lesson_title_fa",
+    "age_group",
+    "ethical_concept_fa",
+    "behavioral_outcome_fa",
+    "review_status",
+    "quran_anchor",
+    "flow",
+    "reflection",
+    "real_world_action",
+    "skills",
+    "mentor_evidence_labels_fa",
+    "parent_summary_template_fa"
+  ],
+  "properties": {
+    "schema_version": { "const": "stp-game-package-1.2" },
+    "title_fa": { "$ref": "#/$defs/text255" },
+    "lesson_title_fa": { "$ref": "#/$defs/text255" },
+    "age_group": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "ethical_concept_fa": { "$ref": "#/$defs/text255" },
+    "behavioral_outcome_fa": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "review_status": { "const": "human_review_required" },
+    "quran_anchor": { "$ref": "#/$defs/quranAnchor" },
+    "flow": { "$ref": "#/$defs/flow" },
+    "reflection": { "$ref": "#/$defs/reflection" },
+    "real_world_action": { "$ref": "#/$defs/realWorldAction" },
+    "skills": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "$ref": "#/$defs/skill" }
+    },
+    "mentor_evidence_labels_fa": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+    },
+    "parent_summary_template_fa": { "type": "string", "maxLength": 1500 }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "text255": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "quranAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arabic", "translation_fa", "reference", "connection_fa", "review_status"],
+      "properties": {
+        "arabic": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "translation_fa": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "connection_fa": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "review_status": { "const": "human_review_required" }
+      }
+    },
+    "reflection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt_fa", "response_type"],
+      "properties": {
+        "prompt_fa": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "response_type": { "enum": ["short_text", "private_thought"] }
+      }
+    },
+    "realWorldAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instruction_fa", "evidence_type", "optional"],
+      "properties": {
+        "instruction_fa": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "evidence_type": { "enum": ["self_report", "coach_observation"] },
+        "optional": { "type": "boolean" }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label_fa", "icon"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,39}$" },
+        "label_fa": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "icon": { "type": "string", "maxLength": 10 }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "description": "Semantic limits enforced by both validators: at most 500 nodes and 5000 transitions; package JSON payload is capped at 4 MiB by the WordPress save endpoint.",
+      "additionalProperties": false,
+      "required": ["start_node_id", "variables", "nodes"],
+      "properties": {
+        "start_node_id": { "$ref": "#/$defs/id" },
+        "variables": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/variable" }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/node" }
+        },
+        "layout": { "$ref": "#/$defs/layout" }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positions"],
+      "properties": {
+        "positions": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["node_id", "x", "y"],
+            "properties": {
+              "node_id": { "$ref": "#/$defs/id" },
+              "x": { "type": "integer", "minimum": 0, "maximum": 5000 },
+              "y": { "type": "integer", "minimum": 0, "maximum": 5000 }
+            }
+          }
+        }
+      }
+    },
+    "variable": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key", "type", "initial"],
+          "properties": {
+            "key": { "$ref": "#/$defs/id" },
+            "type": { "const": "boolean" },
+            "initial": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key", "type", "initial", "min", "max"],
+          "properties": {
+            "key": { "$ref": "#/$defs/id" },
+            "type": { "const": "integer" },
+            "initial": { "type": "integer" },
+            "min": { "type": "integer" },
+            "max": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key", "type", "initial", "values"],
+          "properties": {
+            "key": { "$ref": "#/$defs/id" },
+            "type": { "const": "enum" },
+            "initial": { "type": "string" },
+            "values": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 12,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,39}$" }
+            }
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["var", "op", "value"],
+      "properties": {
+        "var": { "$ref": "#/$defs/id" },
+        "op": { "const": "eq" },
+        "value": { "type": ["string", "boolean", "integer"] }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "var", "value"],
+      "properties": {
+        "op": { "const": "set" },
+        "var": { "$ref": "#/$defs/id" },
+        "value": { "type": ["string", "boolean", "integer"] }
+      }
+    },
+    "portrait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["states"],
+      "description": "اختیاری. پرترهٔ شخصیت با حالت‌های چهره. کلید هر حالت با متغیرها/گره انتخاب می‌شود.",
+      "properties": {
+        "default_state": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "states": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 8,
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,31}$": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label_fa", "feedback_fa", "target_node_id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label_fa": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "feedback_fa": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "target_node_id": { "$ref": "#/$defs/id" },
+        "effects": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/effect" }
+        },
+        "timer_sec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "اختیاری. اگر باشد، تایمر از لحظهٔ پایان متن گره شروع می‌شود. نبودنش = بدون تایمر (رفتار قدیم)."
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when", "target_node_id"],
+      "properties": {
+        "when": { "$ref": "#/$defs/condition" },
+        "target_node_id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "defaultRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "target_node_id"],
+      "properties": {
+        "default": { "const": true },
+        "target_node_id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "dialogueNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "lines", "next_node_id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "const": "dialogue" },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "text"],
+            "properties": {
+              "speaker": { "type": "string", "maxLength": 100 },
+              "text": { "type": "string", "minLength": 1, "maxLength": 3000 }
+            }
+          }
+        },
+        "next_node_id": { "$ref": "#/$defs/id" },
+        "portrait": { "$ref": "#/$defs/portrait" }
+      }
+    },
+    "choiceNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "prompt_fa", "choices"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "const": "choice" },
+        "prompt_fa": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "default_choice_id": {
+          "$ref": "#/$defs/id",
+          "description": "اختیاری. شناسهٔ گزینه‌ای که در اتمام تایمر خودکار انتخاب می‌شود."
+        },
+        "portrait": { "$ref": "#/$defs/portrait" }
+      }
+    },
+    "routerNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "routes"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "const": "router" },
+        "routes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 13,
+          "items": { "oneOf": [ { "$ref": "#/$defs/route" }, { "$ref": "#/$defs/defaultRoute" } ] }
+        }
+      }
+    },
+    "quranCardNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "anchor_ref", "next_node_id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "const": "quran_card" },
+        "anchor_ref": { "const": "quran_anchor" },
+        "next_node_id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "reflectionNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "reflection_ref", "next_node_id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "const": "reflection" },
+        "reflection_ref": { "const": "reflection" },
+        "next_node_id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "endingNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text_fa"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "const": "ending" },
+        "text_fa": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "portrait": { "$ref": "#/$defs/portrait" }
+      }
+    },
+    "node": {
+      "oneOf": [
+        { "$ref": "#/$defs/dialogueNode" },
+        { "$ref": "#/$defs/choiceNode" },
+        { "$ref": "#/$defs/routerNode" },
+        { "$ref": "#/$defs/quranCardNode" },
+        { "$ref": "#/$defs/reflectionNode" },
+        { "$ref": "#/$defs/endingNode" }
+      ]
+    }
+  }
+}

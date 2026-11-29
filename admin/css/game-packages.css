@@ -1,0 +1,107 @@
+/* استایل‌های صفحه مدیریت بسته‌های بازی */
+.stp-game-packages-list {
+    margin-top: 20px;
+}
+.stp-game-packages-list table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.stp-game-packages-list th {
+    background: #f1f5f9;
+    padding: 12px;
+    text-align: right;
+    border-bottom: 2px solid #cbd5e1;
+}
+.stp-game-packages-list td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.stp-game-packages-list .status-pending {
+    color: #f59e0b;
+    font-weight: bold;
+}
+.stp-game-packages-list .status-approved {
+    color: #10b981;
+    font-weight: bold;
+}
+.stp-game-packages-list .status-rejected {
+    color: #ef4444;
+    font-weight: bold;
+}
+.stp-game-packages-list .actions {
+    display: flex;
+    gap: 8px;
+}
+.stp-game-packages-list .button {
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+}
+.stp-game-packages-list .button-primary {
+    background: #3b82f6;
+    color: white;
+}
+.stp-game-packages-list .button-secondary {
+    background: #6b7280;
+    color: white;
+}
+.stp-game-packages-list .button-danger {
+    background: #ef4444;
+    color: white;
+}
+
+/* صفحه ویرایش */
+.stp-game-packages-edit {
+    max-width: 800px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.stp-game-packages-edit .form-table th {
+    width: 200px;
+    padding: 20px 10px 20px 0;
+}
+.stp-game-packages-edit textarea,
+.stp-game-packages-edit input[type="text"],
+.stp-game-packages-edit input[type="email"] {
+    width: 100%;
+    max-width: 400px;
+}
+.stp-game-packages-edit .manifest-editor {
+    font-family: monospace;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    border-radius: 4px;
+    min-height: 300px;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* صفحه بررسی */
+.stp-game-packages-review {
+    max-width: 800px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.stp-game-packages-review .manifest-preview {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    border-radius: 4px;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-family: monospace;
+}
+.stp-game-packages-review .decision-buttons {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+}

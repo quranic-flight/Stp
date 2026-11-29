@@ -1,0 +1,247 @@
+/**
+ * B2B Landing Page — styles.
+ */
+.stp-b2b-landing {
+	font-family: inherit;
+	color: #1f2a22;
+	background: #ffffff;
+}
+
+.stp-b2b-landing__hero {
+	background: linear-gradient(135deg, #2f7d4a 0%, #1e5a33 100%);
+	color: #ffffff;
+	padding: 60px 20px;
+	text-align: center;
+	border-radius: 24px;
+	margin-bottom: 32px;
+}
+
+.stp-b2b-landing__hero-inner {
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+.stp-b2b-landing__hero-title {
+	margin: 0 0 12px;
+	font-size: clamp(28px, 5vw, 48px);
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.stp-b2b-landing__hero-subtitle {
+	margin: 0;
+	font-size: clamp(16px, 3vw, 20px);
+	opacity: 0.95;
+}
+
+.stp-b2b-landing__container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.stp-b2b-landing__section-title {
+	text-align: center;
+	font-size: clamp(22px, 4vw, 32px);
+	margin: 0 0 30px;
+	color: #1f2a22;
+}
+
+.stp-b2b-landing__problem {
+	background: #f7faf7;
+	padding: 40px 0;
+}
+
+.stp-b2b-landing__problem-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+.stp-b2b-landing__problem-card {
+	background: #ffffff;
+	border: 1px solid #dfe7e1;
+	border-radius: 16px;
+	padding: 24px;
+	text-align: center;
+}
+
+.stp-b2b-landing__problem-icon {
+	font-size: 36px;
+	margin-bottom: 12px;
+	display: block;
+}
+
+.stp-b2b-landing__problem-title {
+	margin: 0 0 10px;
+	font-size: 18px;
+	color: #1f2a22;
+}
+
+.stp-b2b-landing__problem-desc {
+	margin: 0;
+	font-size: 14px;
+	color: #66736a;
+	line-height: 1.5;
+}
+
+.stp-b2b-landing__solution {
+	padding: 40px 0;
+}
+
+.stp-b2b-landing__solution-content {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 32px;
+	justify-content: center;
+}
+
+.stp-b2b-landing__solution-visual {
+	text-align: center;
+}
+
+.stp-b2b-landing__coach-icon {
+	font-size: 64px;
+	margin-bottom: 12px;
+	display: block;
+}
+
+.stp-b2b-landing__solution-caption {
+	max-width: 300px;
+	margin: 0 auto;
+	font-size: 15px;
+	color: #66736a;
+	line-height: 1.6;
+}
+
+.stp-b2b-landing__benefits {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.stp-b2b-landing__benefits li {
+	padding: 8px 0;
+	font-size: 15px;
+	color: #33413a;
+	position: relative;
+	padding-left: 24px;
+}
+
+.stp-b2b-landing__benefits li::before {
+	content: '✓';
+	position: absolute;
+	left: 0;
+	color: #2f7d4a;
+	font-weight: bold;
+}
+
+.stp-b2b-landing__offer {
+	background: #e8efe9;
+	padding: 40px 0;
+}
+
+.stp-b2b-landing__highlight-box {
+	background: #ffffff;
+	border: 2px solid #2f7d4a;
+	border-radius: 18px;
+	padding: 32px;
+	text-align: center;
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+.stp-b2b-landing__offer-title {
+	margin: 0 0 12px;
+	font-size: clamp(20px, 4vw, 28px);
+	color: #2f7d4a;
+}
+
+.stp-b2b-landing__offer-desc {
+	margin: 0;
+	font-size: 16px;
+	color: #33413a;
+	line-height: 1.6;
+}
+
+.stp-b2b-landing__form {
+	padding: 40px 0;
+}
+
+.stp-b2b-landing__form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+}
+
+.stp-b2b-landing__form-row {
+	margin-bottom: 16px;
+}
+
+.stp-b2b-landing__form-group {
+	display: flex;
+	flex-direction: column;
+}
+
+.stp-b2b-landing__form-label {
+	margin-bottom: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #33413a;
+}
+
+.stp-b2b-landing__form-group input {
+	padding: 12px 14px;
+	border: 1px solid #dfe7e1;
+	border-radius: 10px;
+	font-size: 15px;
+	font-family: inherit;
+}
+
+.stp-b2b-landing__submit-btn {
+	width: 100%;
+	padding: 14px 24px;
+	background: #2f7d4a;
+	color: #ffffff;
+	border: none;
+	border-radius: 10px;
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
+	font-family: inherit;
+	transition: background 0.2s ease;
+}
+
+.stp-b2b-landing__submit-btn:hover:not(:disabled) {
+	background: #1e5a33;
+}
+
+.stp-b2b-landing__submit-btn:disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+.stp-b2b-landing__form-message {
+	margin-top: 12px;
+	font-size: 14px;
+	text-align: center;
+	min-height: 20px;
+}
+
+.stp-b2b-landing__form-message--error {
+	color: #c0392b;
+}
+
+@media (max-width: 768px) {
+	.stp-b2b-landing__problem-grid {
+		grid-template-columns: 1fr;
+	}
+	.stp-b2b-landing__form-grid {
+		grid-template-columns: 1fr;
+	}
+	.stp-b2b-landing__solution-content {
+		flex-direction: column;
+		text-align: center;
+	}
+}

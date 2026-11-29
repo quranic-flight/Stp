@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>GLB animation preview</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>html,body{margin:0;width:100%;height:100%;background:#202535;color:white;font:16px sans-serif}#ui{position:fixed;z-index:5;top:12px;left:12px;background:#111b;padding:12px;border-radius:8px}button{margin:4px;padding:8px}canvas{display:block}</style></head>
+<body><div id="ui">Loading GLB…</div>
+<script type="module">
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x29304a);
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100); camera.position.set(0,1.5,4.5); camera.lookAt(0,1,0);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(1); document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x554455,2)); const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(3,6,4);scene.add(light);
+const clock=new THREE.Clock(); let mixer, actions={}, current=null;
+new GLTFLoader().load('./mahdi_new.glb',g=>{const model=g.scene;scene.add(model);const original=new THREE.Box3().setFromObject(model);const originalSize=original.getSize(new THREE.Vector3());model.scale.multiplyScalar(2/originalSize.y);model.updateMatrixWorld(true);let bounds=new THREE.Box3().setFromObject(model);model.position.y-=bounds.min.y;model.updateMatrixWorld(true);bounds=new THREE.Box3().setFromObject(model);const center=bounds.getCenter(new THREE.Vector3());const sphere=bounds.getBoundingSphere(new THREE.Sphere());const distance=Math.max(20,sphere.radius/Math.sin(THREE.MathUtils.degToRad(camera.fov/2))*4);camera.position.set(center.x+distance*.55,center.y+0.15,center.z+distance*.8);camera.lookAt(center);mixer=new THREE.AnimationMixer(model);for(const clip of g.animations)actions[clip.name.toLowerCase()]=mixer.clipAction(clip);const ui=document.getElementById('ui');ui.innerHTML='Clips: '+Object.keys(actions).join(', ');for(const name of Object.keys(actions)){const btn=document.createElement('button');btn.textContent='Play '+name;btn.onclick=()=>{if(current)current.fadeOut(.2);current=actions[name];current.reset().fadeIn(.2).play();window.activeClip=name};ui.appendChild(btn)}window.previewReady=true;window.clipNames=Object.keys(actions);window.playClip=name=>{if(current)current.fadeOut(.2);current=actions[name];current.reset().fadeIn(.2).play();window.activeClip=name};});
+function frame(){requestAnimationFrame(frame);const dt=clock.getDelta();if(mixer)mixer.update(dt);renderer.render(scene,camera)}frame();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>

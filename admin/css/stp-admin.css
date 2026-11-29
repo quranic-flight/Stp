@@ -1,0 +1,244 @@
+/* ===================================================================
+   شجره طیبه — Design System پنل مدیریت
+   فونت Vazirmatn + پالت برند (#28a745) — نسخه 2.1.6
+   =================================================================== */
+
+/* فونت Vazirmatn — محلی (روی خودِ سایت، بدون گوگل) */
+@font-face{
+  font-family:'Vazirmatn';font-style:normal;font-weight:400;font-display:swap;
+  src:url('../../assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Vazirmatn';font-style:normal;font-weight:500;font-display:swap;
+  src:url('../../assets/fonts/Vazirmatn-Medium.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Vazirmatn';font-style:normal;font-weight:700;font-display:swap;
+  src:url('../../assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Vazirmatn';font-style:normal;font-weight:800;font-display:swap;
+  src:url('../../assets/fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+}
+
+:root{
+  --stp-green:#28a745;
+  --stp-green-d:#1b7a33;
+  --stp-green-dd:#14532a;
+  --stp-green-l:#e8f5e9;
+  --stp-green-ll:#f1f8e9;
+  --stp-gold:#d4a017;
+  --stp-gold-l:#fff8e1;
+  --stp-ink:#1f2d23;
+  --stp-muted:#6b7c72;
+  --stp-line:#e3ece5;
+  --stp-radius:14px;
+  --stp-shadow:0 4px 18px rgba(20,83,42,.08);
+  --stp-shadow-h:0 10px 30px rgba(20,83,42,.16);
+  --stp-font:'Vazirmatn','Vazir','IRANSans','Tahoma',sans-serif;
+}
+
+.stp-admin,.wrap{font-family:var(--stp-font)}
+.wrap h1,.wrap h2,.wrap h3{font-family:var(--stp-font)}
+.stp-admin{color:var(--stp-ink)}
+.stp-admin *{box-sizing:border-box}
+.stp-admin h1,.stp-admin h2,.stp-admin h3{color:var(--stp-green-dd)}
+
+/* ── هدر برند ───────────────────────────────────────────────── */
+.stp-hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--stp-green-d) 0%,var(--stp-green-dd) 100%);
+  border-radius:var(--stp-radius);
+  padding:26px 28px;margin:14px 0 22px;color:#fff;
+  box-shadow:var(--stp-shadow);
+}
+.stp-hero::after{
+  content:"🌳";position:absolute;left:-10px;bottom:-26px;
+  font-size:130px;opacity:.10;transform:rotate(-8deg);line-height:1;
+}
+.stp-hero h1{color:#fff!important;margin:0;font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px}
+.stp-hero .stp-sub{margin:6px 0 0;opacity:.92;font-size:14px;font-weight:500}
+.stp-hero .stp-badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.stp-chip{
+  background:rgba(255,255,255,.16);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600
+}
+.stp-chip b{color:var(--stp-gold-l)}
+
+/* ── کارت‌های آمار ──────────────────────────────────────────── */
+.stp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:0 0 24px}
+.stp-stat{
+  background:#fff;border:1px solid var(--stp-line);border-radius:var(--stp-radius);
+  padding:18px 16px;text-align:center;box-shadow:var(--stp-shadow);
+  transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden
+}
+.stp-stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--stp-green)}
+.stp-stat:hover{transform:translateY(-3px);box-shadow:var(--stp-shadow-h)}
+.stp-stat .n{font-size:32px;font-weight:800;color:var(--stp-green-dd);line-height:1}
+.stp-stat .l{font-size:12.5px;color:var(--stp-muted);margin-top:6px;font-weight:600}
+.stp-stat .ic{font-size:20px;margin-bottom:6px;display:block}
+.stp-stat.warn::before{background:var(--stp-gold)}
+.stp-stat.warn .n{color:#b7791f}
+.stp-stat.alert::before{background:#e05252}
+.stp-stat.alert .n{color:#c0392b}
+
+/* ── شبکه‌ی امکانات (Feature Hub) ───────────────────────────── */
+.stp-section-title{font-size:15px;font-weight:700;color:var(--stp-green-dd);margin:6px 0 14px;
+  display:flex;align-items:center;gap:8px}
+.stp-section-title::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--stp-gold)}
+.stp-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:26px}
+.stp-feat{
+  display:flex;flex-direction:column;background:#fff;border:1px solid var(--stp-line);
+  border-radius:var(--stp-radius);padding:20px;box-shadow:var(--stp-shadow);
+  text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s
+}
+.stp-feat:hover{transform:translateY(-4px);box-shadow:var(--stp-shadow-h);border-color:var(--stp-green)}
+.stp-feat .fic{
+  width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-size:25px;background:var(--stp-green-l);margin-bottom:13px
+}
+.stp-feat h3{margin:0 0 5px;font-size:15.5px;font-weight:700;color:var(--stp-ink)}
+.stp-feat p{margin:0 0 14px;font-size:12.8px;color:var(--stp-muted);line-height:1.75;flex:1}
+.stp-feat .go{
+  font-size:13px;font-weight:700;color:var(--stp-green-d);
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start
+}
+.stp-feat:hover .go{gap:9px}
+.stp-feat .fcount{margin-right:auto;font-size:12px;color:var(--stp-muted);font-weight:600}
+.stp-feat .ftop{display:flex;align-items:center;width:100%}
+.stp-feat.is-cyan .fic{background:#e0f2f1}
+.stp-feat.is-purple .fic{background:#f3e5f5}
+.stp-feat.is-amber .fic{background:var(--stp-gold-l)}
+.stp-feat.is-blue .fic{background:#e3f2fd}
+.stp-feat.is-rose .fic{background:#fde8ec}
+
+/* ── دکمه‌ها (روی صفحات شجره طیبه) ──────────────────────────── */
+.stp-admin .button.button-primary,
+.stp-admin .stp-btn{
+  background:var(--stp-green)!important;border-color:var(--stp-green-d)!important;
+  color:#fff!important;border-radius:9px!important;font-weight:600!important;
+  text-shadow:none!important;box-shadow:none!important;padding:4px 16px!important;height:auto!important
+}
+.stp-admin .button.button-primary:hover,.stp-admin .stp-btn:hover{background:var(--stp-green-d)!important}
+.stp-admin .button{border-radius:9px!important;font-weight:600!important}
+
+/* ── جدول‌ها ────────────────────────────────────────────────── */
+.stp-admin .wp-list-table,.stp-admin table.form-table{border-radius:12px;overflow:hidden}
+.stp-admin .wp-list-table thead th{background:var(--stp-green-l);color:var(--stp-green-dd);font-weight:700}
+.stp-admin .wp-list-table tbody tr:hover{background:var(--stp-green-ll)}
+
+/* ── کارت محتوای عمومی ─────────────────────────────────────── */
+.stp-card{background:#fff;border:1px solid var(--stp-line);border-radius:var(--stp-radius);
+  padding:20px 22px;box-shadow:var(--stp-shadow);margin-bottom:18px}
+.stp-card > h2,.stp-card > h3{margin-top:0}
+
+/* ── نوار وضعیت سیستم ──────────────────────────────────────── */
+.stp-sysbar{display:flex;flex-wrap:wrap;gap:18px;background:var(--stp-green-ll);
+  border:1px solid var(--stp-line);border-radius:12px;padding:12px 18px;margin-bottom:8px;font-size:12.5px}
+.stp-sysbar span{color:var(--stp-muted)}
+.stp-sysbar b{color:var(--stp-green-dd)}
+
+/* واکنش‌گرا */
+@media(max-width:782px){
+  .stp-hero{padding:20px}
+  .stp-hero h1{font-size:21px}
+  .stp-hub{grid-template-columns:1fr}
+}
+
+/* ===================================================================
+   تزئین عمیقِ صفحات داخلی
+   =================================================================== */
+
+/* سربرگ صفحه (عنوان + دکمه‌ی افزودن) */
+.stp-admin .wp-heading-inline{
+  font-size:22px;font-weight:800;color:var(--stp-green-dd);
+  display:inline-flex;align-items:center;gap:8px
+}
+.stp-admin .page-title-action{
+  background:var(--stp-green)!important;color:#fff!important;border:1px solid var(--stp-green-d)!important;
+  border-radius:9px!important;font-weight:700!important;padding:6px 16px!important;
+  box-shadow:var(--stp-shadow)!important;transition:background .15s,transform .15s
+}
+.stp-admin .page-title-action:hover{background:var(--stp-green-d)!important;transform:translateY(-1px)}
+.stp-admin .wp-header-end{border:0;border-top:2px solid var(--stp-green-l);margin:14px 0 20px}
+
+/* نوتیس‌ها به‌شکل کارت */
+.stp-admin .notice{
+  border-radius:12px!important;border:0!important;border-right:4px solid var(--stp-green)!important;
+  box-shadow:var(--stp-shadow)!important;padding:12px 16px!important
+}
+.stp-admin .notice-info{border-right-color:var(--stp-green)!important;background:var(--stp-green-ll)!important}
+.stp-admin .notice-success{border-right-color:var(--stp-green)!important;background:var(--stp-green-l)!important}
+.stp-admin .notice-warning{border-right-color:var(--stp-gold)!important;background:var(--stp-gold-l)!important}
+
+/* جدول‌ها: ظاهر کارتی */
+.stp-admin .wp-list-table{
+  border:1px solid var(--stp-line)!important;border-radius:14px!important;overflow:hidden;
+  box-shadow:var(--stp-shadow);border-collapse:separate!important;border-spacing:0
+}
+.stp-admin .wp-list-table thead th{
+  background:var(--stp-green-l)!important;color:var(--stp-green-dd)!important;
+  font-weight:700!important;font-size:13px;padding:13px 12px!important;border:0!important
+}
+.stp-admin .wp-list-table tbody td{padding:12px!important;border-top:1px solid var(--stp-line)!important;vertical-align:middle}
+.stp-admin .wp-list-table tbody tr:hover{background:var(--stp-green-ll)!important}
+.stp-admin .wp-list-table code{background:var(--stp-green-l);color:var(--stp-green-dd);border-radius:6px;padding:2px 7px}
+
+/* نشان وضعیت (pill) */
+.stp-pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#eef1ef;color:var(--stp-muted)}
+.stp-pill--on{background:var(--stp-green-l);color:var(--stp-green-dd)}
+.stp-pill--off{background:#f0f0f0;color:#888}
+.stp-pill--gold{background:var(--stp-gold-l);color:#9a6b00}
+
+/* فرم‌ها */
+.stp-admin .form-table{background:#fff;border:1px solid var(--stp-line);border-radius:14px;box-shadow:var(--stp-shadow);padding:8px 18px;margin-top:18px}
+.stp-admin .form-table th{font-weight:700;color:var(--stp-green-dd);padding:18px 10px 18px 0}
+.stp-admin .form-table td{padding:14px 10px}
+.stp-admin input[type=text],.stp-admin input[type=number],.stp-admin input[type=email],
+.stp-admin select,.stp-admin textarea{
+  border:1px solid var(--stp-line)!important;border-radius:9px!important;
+  padding:7px 11px!important;transition:border-color .15s,box-shadow .15s;background:#fff
+}
+.stp-admin input[type=text]:focus,.stp-admin input[type=number]:focus,.stp-admin input[type=email]:focus,
+.stp-admin select:focus,.stp-admin textarea:focus{
+  border-color:var(--stp-green)!important;box-shadow:0 0 0 3px rgba(40,167,69,.12)!important;outline:0
+}
+.stp-admin .description{color:var(--stp-muted);font-size:12.5px;margin-top:6px}
+
+/* لینک‌های عملیاتِ داخل جدول */
+.stp-admin .wp-list-table td a{color:var(--stp-green-d);font-weight:600;text-decoration:none}
+.stp-admin .wp-list-table td a:hover{text-decoration:underline}
+
+/* جداکننده‌ی ملایم در ستون عملیات */
+.stp-rowsep{color:var(--stp-line);margin:0 4px}
+
+/* ===================================================================
+   درختِ نقشه‌ی راه (Roadmap Trees) — نسخه 2.2.0
+   =================================================================== */
+.stp-trees{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-bottom:26px}
+.stp-tree-card{
+  display:block;background:#fff;border:1px solid var(--stp-line);border-radius:var(--stp-radius);
+  padding:14px 14px 18px;box-shadow:var(--stp-shadow);text-decoration:none;color:inherit;
+  transition:transform .15s,box-shadow .15s,border-color .15s;text-align:center
+}
+a.stp-tree-card:hover{transform:translateY(-4px);box-shadow:var(--stp-shadow-h);border-color:var(--stp-green)}
+.stp-tree-svg{width:100%;height:auto;max-height:300px;display:block}
+.stp-tree-meta h3{margin:4px 0 2px;font-size:15px;font-weight:700;color:var(--stp-ink)}
+.stp-tree-meta p{margin:0 0 8px;font-size:12px;color:var(--stp-muted)}
+.stp-tree-prog{margin-top:6px}
+.stp-tree-prog span{font-size:12px;color:var(--stp-green-dd);font-weight:600}
+.stp-tree-prog .bar{height:7px;background:var(--stp-green-l);border-radius:99px;overflow:hidden;margin-top:5px}
+.stp-tree-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#5cb85c,#1b7a33);border-radius:99px;transition:width .4s}
+
+/* راهنمای رنگ میوه‌ها */
+.stp-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--stp-green-ll);
+  border:1px solid var(--stp-line);border-radius:12px;padding:10px 16px;margin-bottom:18px;font-size:12.5px}
+.stp-legend b{color:var(--stp-green-dd)}
+.stp-legend .dot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-left:5px;border:1px solid rgba(0,0,0,.08)}
+
+/* پیام خالی (هنوز درختی کاشته نشده) */
+.stp-empty{text-align:center;background:#fff;border:1px dashed var(--stp-green);border-radius:var(--stp-radius);
+  padding:34px 20px;color:var(--stp-muted)}
+.stp-empty .big{font-size:40px;margin-bottom:8px}
+.stp-empty h3{color:var(--stp-green-dd);margin:0 0 6px}
